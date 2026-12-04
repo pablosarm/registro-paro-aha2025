@@ -1,0 +1,13 @@
+INSTRUCCIONES RÁPIDAS - REGISTRO DE PARO (AHA 2025) + GOOGLE SITES + PWA
+
+Archivos incluidos en este paquete:
+1. index.html -> Aplicación completa con botón "Agregar a inicio", soporte PWA y aviso para pestaña nueva cuando está dentro de un iframe.
+2. manifest.json -> Configuración de aplicación instalable (nombre, íconos, modo standalone y colores).
+3. sw.js -> Service Worker básico para caché y funcionamiento sin conexión.
+4. google-sites-embed.html -> Código listo para pegar en Google Sites (Insertar -> Incorporar -> Código embed).
+
+Pasos:
+1. Subí index.html, manifest.json y sw.js a un alojamiento web HTTPS (por ejemplo GitHub Pages, Cloudflare Pages o Netlify) para obtener tu URL pública.
+2. En google-sites-embed.html, reemplazá TU_URL_PUBLICADA por esa URL.
+3. En Google Sites, insertá un bloque de "Código embed" y pegá el contenido de google-sites-embed.html.
+4. Publicá tu Google Sites.
