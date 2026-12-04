@@ -1247,9 +1247,12 @@ render();tick();
 setInterval(tick,250);
 
 let deferredInstallPrompt = null;
+let autoInstallGuide = false;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
+  // Si la guía se abrió sola (?instalar=1) antes de que el navegador ofreciera instalar, mostrar ahora el botón "Instalar ahora"
+  if (autoInstallGuide && dlg.open && !document.getElementById('btnNativeInstall')) showAddToHomeGuide();
 });
 function showAddToHomeGuide() {
   const ua = navigator.userAgent || '';
@@ -1291,6 +1294,19 @@ function showAddToHomeGuide() {
     });
 }
 if ($('#btnAddHome')) $('#btnAddHome').onclick = showAddToHomeGuide;
+
+// Enlace directo de instalación: .../?instalar=1 abre la guía (y en Chrome/Edge el botón "Instalar ahora") al cargar
+try {
+  const qs = new URLSearchParams(location.search);
+  const isStandalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (qs.has('instalar') && window.self === window.top && !isStandalone) {
+    qs.delete('instalar');
+    history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash);
+    autoInstallGuide = true;
+    dlg.addEventListener('close', () => { autoInstallGuide = false; }, { once: true });
+    setTimeout(showAddToHomeGuide, 400);
+  }
+} catch (e) {}
 
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 })();

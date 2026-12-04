@@ -1,4 +1,4 @@
-const CACHE_NAME = 'registro-rcp-aha2025-v1';
+const CACHE_NAME = 'registro-rcp-aha2025-v2';
 const ASSETS = [
   './',
   './index.html',
